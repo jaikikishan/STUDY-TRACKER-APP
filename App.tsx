@@ -1,21 +1,18 @@
+
+
 import React, { useState } from 'react';
 import { UserRole, AppView, User } from './types';
 import { BottomNav, Header, Button, Card } from './components/Layout';
 import { StudentDashboard, ParentDashboard, CollegeDashboard } from './components/Dashboards';
-import { StudyTimer, AIPlanner, AssignmentsList } from './components/StudentFeatures';
+import { StudyTimer, AIPlanner, AssignmentsList, LearningSwipe } from './components/StudentFeatures';
 import { ChatInterface } from './components/ChatInterface';
 import { AttendanceMarker, MarksUpload, NoticeManager, LeaveApproval } from './components/CollegeFeatures';
 import { StudyTwin } from './components/StudyTwin';
 import { Timetable } from './components/Timetable';
 import { StressManagement } from './components/StressManagement';
+import { SmartStudy } from './components/SmartStudy';
+import { Gamification } from './components/Gamification';
 import { LogOut, GraduationCap, Users, Building2, ChevronRight, User as UserIcon, ArrowLeft, KeyRound, Hash, BookOpen, ShieldCheck } from 'lucide-react';
-
-// Mock Users for fallback
-const MOCK_USERS = {
-  STUDENT: { id: '1', name: 'Alex Johnson', role: UserRole.STUDENT, avatar: 'https://picsum.photos/200' },
-  PARENT: { id: '2', name: 'Mrs. Johnson', role: UserRole.PARENT },
-  COLLEGE: { id: '3', name: 'Admin Staff', role: UserRole.COLLEGE },
-};
 
 function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -27,8 +24,8 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [loginForm, setLoginForm] = useState({
     name: '',
-    id: '',       // College ID / Student ID / Employee ID
-    section: '',  // Class Section
+    id: '',       
+    section: '', 
     phone: '',
     password: ''
   });
@@ -83,7 +80,10 @@ function App() {
         id: loginForm.id || '1',
         name: name,
         role: selectedRole!,
-        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=4F46E5&color=fff`
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=4F46E5&color=fff`,
+        level: 12,
+        xp: 2320,
+        maxXp: 3000
       };
 
       setCurrentUser(newUser);
@@ -116,8 +116,8 @@ function App() {
             <div className="inline-flex p-5 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-3xl shadow-2xl shadow-blue-500/20 mb-4 transform hover:scale-105 transition-transform duration-300 ring-1 ring-white/10">
                <GraduationCap size={44} className="text-white drop-shadow-md" />
             </div>
-            <h1 className="text-4xl font-bold text-white tracking-tight">StudyTrack</h1>
-            <p className="text-blue-200/80 font-medium">Match Your Mind. Level Up Your Study.</p>
+            <h1 className="text-4xl font-bold text-white tracking-tight">EduTrackr</h1>
+            <p className="text-blue-200/80 font-medium">Your academic progress, simplified.</p>
           </div>
 
           {/* Role Selection Step */}
@@ -404,6 +404,15 @@ function App() {
       case AppView.STRESS_MANAGEMENT:
         return <StressManagement />;
 
+      case AppView.SMART_STUDY:
+        return <SmartStudy />;
+
+      case AppView.GAMIFICATION:
+        return <Gamification />;
+
+      case AppView.LEARNING_SWIPE:
+        return <LearningSwipe />;
+
       // College Admin Views
       case AppView.COLLEGE_ATTENDANCE:
         return <AttendanceMarker />;
@@ -460,13 +469,16 @@ function App() {
       case AppView.MESSAGES: return 'Messages';
       case AppView.STUDY_TWIN: return 'StudyTwin';
       case AppView.STRESS_MANAGEMENT: return 'Wellness';
+      case AppView.SMART_STUDY: return 'Smart Tools';
+      case AppView.GAMIFICATION: return 'Rankings';
+      case AppView.LEARNING_SWIPE: return 'Daily Learning';
       case AppView.PROFILE: return 'Profile';
       case AppView.COLLEGE_ATTENDANCE: return 'Attendance';
       case AppView.COLLEGE_MARKS: return 'Upload Marks';
       case AppView.COLLEGE_NOTICES: return 'Notices';
       case AppView.COLLEGE_LEAVES: return 'Leave Requests';
       case AppView.COLLEGE_UPLOAD: return 'Manage';
-      default: return 'StudyTrack';
+      default: return 'EduTrackr';
     }
   };
 

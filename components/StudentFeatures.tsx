@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, Button } from './Layout';
 import { Play, Pause, RotateCcw, BrainCircuit, CheckCircle, Clock, BookOpen } from 'lucide-react';
@@ -208,5 +209,21 @@ export const AssignmentsList: React.FC = () => {
         </div>
       ))}
     </div>
+  );
+};
+
+// --- Learning Swipe ---
+export const LearningSwipe: React.FC = () => {
+  return (
+    <Card title="Daily Learning Swipe">
+      <div className="flex flex-col items-center justify-center h-64 text-center p-6">
+         <div className="w-16 h-16 bg-gradient-to-br from-pink-500 to-rose-500 rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-pink-500/30">
+             <BookOpen size={32} className="text-white" />
+         </div>
+         <h3 className="text-xl font-bold text-white mb-2">Daily Micro-Learning</h3>
+         <p className="text-gray-400">Swipe through bite-sized lessons tailored to your curriculum.</p>
+         <Button className="mt-6 bg-pink-600 hover:bg-pink-500 w-full">Start Swiping</Button>
+      </div>
+    </Card>
   );
 };

@@ -1,4 +1,5 @@
 
+
 export enum UserRole {
   STUDENT = 'STUDENT',
   PARENT = 'PARENT',
@@ -11,6 +12,9 @@ export interface User {
   name: string;
   role: UserRole;
   avatar?: string;
+  level?: number;
+  xp?: number;
+  maxXp?: number;
 }
 
 export interface AttendanceRecord {
@@ -50,6 +54,39 @@ export interface StudyPlanItem {
   duration: string;
 }
 
+// --- New Types for Enhancements ---
+
+export interface Flashcard {
+  id: string;
+  front: string;
+  back: string;
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD';
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctAnswer: number; // index of correct option
+}
+
+export interface Badge {
+  id: string;
+  name: string;
+  icon: string; // Emoji or Lucide icon name
+  description: string;
+  unlocked: boolean;
+}
+
+export interface LeaderboardEntry {
+  id: string;
+  rank: number;
+  name: string;
+  avatar: string;
+  xp: number;
+  trend: 'UP' | 'DOWN' | 'SAME';
+}
+
 export enum AppView {
   DASHBOARD = 'DASHBOARD',
   TIMETABLE = 'TIMETABLE',
@@ -60,6 +97,9 @@ export enum AppView {
   AI_PLANNER = 'AI_PLANNER',
   STUDY_TWIN = 'STUDY_TWIN',
   STRESS_MANAGEMENT = 'STRESS_MANAGEMENT',
+  SMART_STUDY = 'SMART_STUDY', // Combined AI Tools
+  GAMIFICATION = 'GAMIFICATION', // Leaderboard & Badges
+  LEARNING_SWIPE = 'LEARNING_SWIPE',
   LEAVES = 'LEAVES',
   COLLEGE_UPLOAD = 'COLLEGE_UPLOAD',
   COLLEGE_ATTENDANCE = 'COLLEGE_ATTENDANCE',
